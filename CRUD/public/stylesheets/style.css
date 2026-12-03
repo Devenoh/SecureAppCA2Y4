@@ -43,3 +43,15 @@ tr:nth-child(even) {
   background-color: #dddddd;
 }
 
+.account {
+  width: 600px;
+  padding: 20px;
+  margin: 15px auto;
+  background-color: #f4f4f9;
+  color: #333333;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
