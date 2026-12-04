@@ -15,11 +15,10 @@
   <!--navbar-->
   <nav class="navbar">
     <ul>
-      <li><a href="index.html">Taskmaster</a></li>
-      <li><a href="index.html">Home</a></li>
-      <li><a href="login.html">Login</a></li>
-      <li><a href="register.html">Register</a></li>
-      <li><a href="buh.html">Create Task</a></li>
+      <li><a href="/sample_data">Taskmaster</a></li>
+      <li><a href="/sample_data">Home</a></li>
+      <li><a href="/users/login">Login</a></li>
+      <li><a href="/users/register">Register</a></li>
     </ul>
   </nav>
   <br>
@@ -32,6 +31,73 @@
   <br>
   <div class="test">
     <% if(action == 'add') { %>
+      <div class="card">
+          <div class="card-header">Create a task</div>
+          <div class="card-body">
+            <form method="POST" action="/sample_data/add_sample_data">
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="mb-3">
+                    <label>TaskTest</label>
+                    <input type="text" id="task" name="task" placeholder="Test: What's your task?" class="form-control">
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <div class="mb-3">
+                    <label>DescTest</label>
+                    <input type="text" id="desc" name="desc" placeholder="Test: In more detail?" class="form-control">
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <div class="mb-3">
+                    <label>DateTest</label>
+                    <input type="date" id="due_date" name="due_date" placeholder="Test: When's it due?" class="form-control">
+                  </div>
+                </div>
+              </div>
+              <div class="mb-3">
+                <input type="submit" name="submit_button" class="btn btn primary" value="Add">
+              </div>
+            </form>
+          </div>
+      </div>
+
+    <!-- I AM ADDING A BREAK HERE SO THAT ALL OF THIS IS READABLE -->
+    <% } else if(action == 'edit') { %>
+        <div class="card-header">Edit a task</div>
+        <div class="card-body">
+          <form method="POST" action="/sample_data/edit/<%= sampleData.id %>">
+            <div class="row">
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <label>TaskTest</label>
+                  <input type="text" id="task" name="task" placeholder="Test: What's your task?" class="form-control" value="<%= sampleData.task %>">
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <label>DescTest</label>
+                  <input type="text" id="desc" name="desc" placeholder="Test: In more detail?" class="form-control" value="<%= sampleData.desc %>">
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <label>DateTest</label>
+                  <input type="date" id="due_date" name="due_date" placeholder="Test: When's it due?" class="form-control" value="<%= sampleData.due_date %>">
+                </div>
+              </div>
+            </div>
+            <div class="mb-3">
+              <input type="submit" name="submit_button" class="btn btn primary" value="Edit">
+            </div>
+          </form>
+        </div>
+
+
     <% } else { %>
 
 
@@ -46,11 +112,7 @@
         <td>Task name goes here</td>
         <td>Task description goes here</td>
         <td>Task due date goes here</td>
-      </tr>
-      <tr>
-        <td>Shopping</td>
-        <td>Need tomatoes and bread</td>
-        <td>07/12/2026</td>
+        <td><a href="/sample_data/add/" class="btn btn-success btn-sm float-end">Add</a></td>
       </tr>
       <%
         if(sampleData.length > 0){
@@ -59,8 +121,14 @@
       %>
       <tr>
         <td><%= data.task %></td>
-        <td><%= data.due_date %></td>
-        <td><%= data.is_done%></td>
+        <td><%= data.desc %></td>
+        <td><%= data.due_date%></td>
+        <td>
+          <a href="/sample_data/edit/<%= data.id %>" class="btn btn-primary btn-sm">Edit</a>
+          <form method="POST" action="/sample_data/delete/<%= data.id %>">
+            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+          </form>
+        </td>
 
       </tr>
       <%
