@@ -29,14 +29,14 @@
     <h1>Register Account</h1>
     <form method="POST" action="/users/register">
         <label for="username">Username:</label>
-        <input type="text" id="username" name="username" placeholder="Enter your username...">
+        <input type="text" id="username" name="username" placeholder="Enter your username..." required>
         <br>
         <label for="email">⠀⠀⠀Email:</label>
-        <input type="email" id="email" name="email" placeholder="Enter your email...">
+        <input type="email" id="email" name="email" placeholder="Enter your email..." required>
         <br>
         <label for="password">Password:</label>
-        <input type="password" id="password" name="password" placeholder="Enter your password...">
-        <p>Password must be more than 8 letters, have a number, and a symbol.</p>
+        <input type="password" id="password" name="password" placeholder="Enter your password..." required minlength="8">
+        <p>Password must have at least 8 letters, have a number, and a symbol.</p>
         <input type="submit" name="submit_button" class="btn btn primary" value="Register Account">
     </form>
 </div>
